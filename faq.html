@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preguntas Frecuentes - NaturAll Chaco</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .faq-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .faq-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .faq-header h1 {
+            font-family: var(--font-display);
+            color: var(--text);
+            font-size: 32px;
+        }
+        .faq-header p {
+            color: var(--text-muted);
+        }
+        .faq-item {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow);
+        }
+        .faq-question {
+            padding: 16px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--text);
+            transition: var(--transition);
+            background: var(--bg);
+        }
+        .faq-question:hover {
+            background: var(--bg-alt);
+        }
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary);
+        }
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .faq-item.open .faq-answer {
+            padding: 0 20px 16px;
+            max-height: 300px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 480px) {
+            .faq-container {
+                margin: 16px auto;
+            }
+            .faq-header h1 {
+                font-size: 24px;
+            }
+            .faq-question {
+                font-size: 14px;
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="faq-container">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Volver a la tienda</a>
+        
+        <div class="faq-header">
+            <h1>❓ Preguntas Frecuentes</h1>
+            <p>Todo lo que necesitás saber para comprar en NaturAll Chaco</p>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Cómo comprar en NaturAll?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Es muy simple: 1) Registrate con tu email y contraseña. 2) Navegá por las categorías y agregá productos al carrito. 3) Revisá tu pedido y finalizá la compra. 4) Te enviaremos el pedido por WhatsApp para coordinar el retiro en nuestro local.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Dónde retiro mi pedido?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    El retiro es en nuestro local: <strong>Liniers 382, Resistencia, Chaco</strong>. Te esperamos de Lunes a Viernes de 9:00 a 18:00 y Sábados de 9:00 a 13:00.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Hacen envíos a domicilio?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Por el momento trabajamos con <strong>retiro en el local</strong>. Pero podés coordinar con nosotros y evaluamos opciones de envío según tu ubicación.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Cuáles son los medios de pago?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Aceptamos <strong>efectivo</strong> y <strong>transferencia bancaria</strong>. Al finalizar el pedido te enviaremos los datos para que puedas abonar.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Los precios incluyen IVA?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Sí, todos nuestros precios ya tienen el <strong>IVA incluido</strong>. Lo que ves es lo que pagás.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Cómo sé si un producto tiene stock?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    En la tarjeta del producto aparece la cantidad disponible. Si ves el badge <span style="background:#F97316;color:white;padding:2px 10px;border-radius:30px;font-size:12px;">📦 ¡Últimas unidades!</span> significa que queda poco stock. Si está <span style="background:#6B7280;color:white;padding:2px 10px;border-radius:30px;font-size:12px;">🚫 Agotado</span> no podrás agregarlo.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Puedo modificar mi pedido después de enviarlo?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Una vez que envías el pedido por WhatsApp, <strong>no se puede modificar desde la página</strong>. Pero podés comunicarte con nosotros por WhatsApp y veremos cómo ayudarte.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Cómo sé cuánto me sale cada producto por cantidad?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Al hacer clic en un producto, se abre el detalle con todos los <strong>precios por volumen</strong>. Ahí podés ver cuánto sale según la cantidad que compres (ej: 1-2 unidades, 3-5 unidades, etc.).
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Puedo devolver un producto?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Aceptamos cambios únicamente si el producto presenta algún defecto de fábrica. Debe estar en su envase original y con el ticket de compra. Consultanos por WhatsApp para más detalles.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const item = element.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            
+            // Cerrar todos
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+            
+            // Abrir el que se clickeó si estaba cerrado
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Abrir el primero por defecto
+        document.addEventListener('DOMContentLoaded', function() {
+            const first = document.querySelector('.faq-item');
+            if (first) {
+                setTimeout(() => first.classList.add('open'), 300);
+            }
+        });
+    </script>
+</body>
+</html>

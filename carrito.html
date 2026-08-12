@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito - NaturAll Chaco</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .cart-page {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .cart-page .back-link {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .cart-page .back-link:hover { text-decoration: underline; }
+
+        /* ===== TICKET ===== */
+        .ticket {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-strong);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+        }
+        .ticket::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -12px;
+            width: 24px;
+            height: 24px;
+            background: var(--bg);
+            border-radius: 50%;
+            border: 2px solid var(--border-strong);
+            border-right: none;
+        }
+        .ticket::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: -12px;
+            width: 24px;
+            height: 24px;
+            background: var(--bg);
+            border-radius: 50%;
+            border: 2px solid var(--border-strong);
+            border-left: none;
+        }
+
+        .ticket-header {
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 2px dashed var(--border);
+            margin-bottom: 16px;
+        }
+        .ticket-header h1 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            color: var(--primary);
+        }
+        .ticket-header p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .ticket-items {
+            margin-bottom: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .ticket-item {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 8px 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            align-items: center;
+        }
+        .ticket-item .item-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+        .ticket-item .item-weight {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .ticket-item .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ticket-item .item-qty button {
+            width: 26px;
+            height: 26px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .ticket-item .item-qty button:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+        .ticket-item .item-qty span {
+            font-weight: 700;
+            min-width: 20px;
+            text-align: center;
+        }
+        .ticket-item .item-total {
+            font-weight: 700;
+            color: var(--secondary);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ticket-item .item-remove {
+            background: none;
+            border: none;
+            color: #EF4444;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+        }
+        .ticket-item .item-remove:hover {
+            transform: scale(1.1);
+        }
+
+        .ticket-totals {
+            padding-top: 16px;
+            border-top: 2px dashed var(--border);
+        }
+        .ticket-totals .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 16px;
+        }
+        .ticket-totals .total-row.grand {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            border-top: 2px solid var(--border);
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+
+        .ticket-notes {
+            margin: 16px 0;
+        }
+        .ticket-notes label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .ticket-notes textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            background: var(--bg);
+            color: var(--text);
+            resize: vertical;
+            min-height: 60px;
+            transition: var(--transition);
+        }
+        .ticket-notes textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .ticket-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .ticket-actions .btn-clear {
+            background: var(--bg);
+            border: 2px solid var(--border) !important;
+            color: var(--text);
+            flex: 0.5;
+        }
+        .ticket-actions .btn-clear:hover {
+            background: #EF4444;
+            color: white;
+            border-color: #EF4444 !important;
+        }
+        .ticket-actions .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        .ticket-actions .btn-whatsapp:hover {
+            transform: scale(0.98);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+        .empty-cart i {
+            font-size: 48px;
+            color: var(--border-strong);
+            margin-bottom: 12px;
+        }
+        .empty-cart a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .empty-cart a:hover { text-decoration: underline; }
+
+        /* ===== HEADER MINI ===== */
+        .mini-header {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .mini-header .logo-small {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .mini-header .cart-badge {
+            background: var(--accent);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        @media (max-width: 480px) {
+            .ticket { padding: 16px; }
+            .ticket-item {
+                grid-template-columns: 1fr auto;
+                gap: 4px 8px;
+            }
+            .ticket-item .item-total {
+                grid-column: 1 / -1;
+                text-align: left;
+                padding-left: 4px;
+                justify-content: flex-start;
+            }
+            .ticket-actions { flex-direction: column; }
+            .ticket-actions .btn-clear { flex: 1; }
+            .cart-page { margin: 16px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER MINI ===== -->
+    <header class="mini-header">
+        <a href="index.html" class="logo-small">🌿 NaturAll</a>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <span id="userNameDisplay" style="font-weight:600;font-size:14px;color:var(--text);"></span>
+            <a href="perfil.html" style="color:var(--text-muted);text-decoration:none;">
+                <i class="fas fa-user"></i>
+            </a>
+            <span>
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </span>
+        </div>
+    </header>
+
+    <div class="cart-page">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Volver a la tienda</a>
+
+        <div id="cartContent">
+            <!-- El contenido se renderiza con JS -->
+        </div>
+    </div>
+
+    <!-- ===== WHATSAPP FLOTANTE ===== -->
+    <a href="https://wa.me/5493625144643" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="carrito.js"></script>
+</body>
+</html>

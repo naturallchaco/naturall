@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Perfil - NaturAll Chaco</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .profile-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+        .profile-card h2 {
+            font-family: var(--font-display);
+            color: var(--text);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .profile-info {
+            display: grid;
+            gap: 12px;
+        }
+        .profile-info .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .profile-info .info-row .label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .profile-info .info-row .value {
+            font-weight: 600;
+        }
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .profile-actions button {
+            padding: 10px 24px;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            background: var(--bg);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text);
+        }
+        .profile-actions button:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+        .profile-actions .danger {
+            border-color: #EF4444;
+            color: #EF4444;
+        }
+        .profile-actions .danger:hover {
+            background: #EF4444;
+            color: white;
+        }
+        .history-item {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .history-item .history-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .history-item .history-products {
+            font-size: 14px;
+        }
+        .history-item .history-total {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 4px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .empty-history {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+        }
+        .empty-history i {
+            font-size: 48px;
+            color: var(--border);
+            margin-bottom: 12px;
+        }
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 16px;
+            }
+            .profile-info .info-row {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .profile-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Volver a la tienda</a>
+
+        <!-- Datos del Perfil -->
+        <div class="profile-card">
+            <h2><i class="fas fa-user-circle"></i> Mi Perfil</h2>
+            <div id="profileContent"></div>
+        </div>
+
+        <!-- Historial de Pedidos -->
+        <div class="profile-card">
+            <h2><i class="fas fa-history"></i> Historial de Pedidos</h2>
+            <div id="historyContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== VERIFICAR AUTENTICACIÓN =====
+        const user = JSON.parse(localStorage.getItem('naturall-user') || 'null');
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        // ===== MOSTRAR PERFIL =====
+        function renderProfile() {
+            const container = document.getElementById('profileContent');
+            const initial = user.name.charAt(0).toUpperCase();
+            
+            container.innerHTML = `
+                <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+                    <div class="profile-avatar">${initial}</div>
+                    <div class="profile-info" style="flex:1;">
+                        <div class="info-row">
+                            <span class="label">Nombre</span>
+                            <span class="value">${user.name}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Email</span>
+                            <span class="value">${user.email}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Rol</span>
+                            <span class="value">${user.isAdmin ? '👑 Administrador' : '👤 Cliente'}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button onclick="showToast('Función de cambio de contraseña próximamente', 'info')">
+                        <i class="fas fa-key"></i> Cambiar Contraseña
+                    </button>
+                    <button onclick="logout()" class="danger">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            `;
+        }
+
+        // ===== MOSTRAR HISTORIAL =====
+        function renderHistory() {
+            const container = document.getElementById('historyContent');
+            const history = JSON.parse(localStorage.getItem('naturall-history') || '[]');
+            
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-history">
+                        <i class="fas fa-shopping-bag"></i>
+                        <p>No tenés pedidos realizados aún.</p>
+                        <a href="index.html" style="color:var(--primary);font-weight:600;text-decoration:none;">
+                            <i class="fas fa-arrow-left"></i> Empezá a comprar
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = history.slice().reverse().map(h => `
+                <div class="history-item">
+                    <div class="history-header">
+                        <span>📅 ${new Date(h.date).toLocaleDateString('es-AR', { 
+                            day: '2-digit', month: '2-digit', year: 'numeric',
+                            hour: '2-digit', minute: '2-digit'
+                        })}</span>
+                        <span>${h.user || 'Cliente'}</span>
+                    </div>
+                    <div class="history-products">
+                        ${h.items.map(i => `${i.name} x${i.quantity}`).join(', ')}
+                    </div>
+                    <div class="history-total">Total: $${h.total.toLocaleString()}</div>
+                    ${h.notes ? `<div style="font-size:13px;color:var(--text-muted);">📝 ${h.notes}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // ===== FUNCIONES GLOBALES =====
+        function logout() {
+            localStorage.removeItem('naturall-user');
+            window.location.href = 'login.html';
+        }
+
+        function showToast(message, type = 'info') {
+            // Función simple para mostrar notificaciones
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position:fixed;bottom:20px;right:20px;padding:14px 24px;
+                background:white;border-left:4px solid var(--primary);
+                border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.12);
+                z-index:9999;font-weight:600;max-width:350px;
+                animation: slideRight 0.4s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // ===== INICIALIZAR =====
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProfile();
+            renderHistory();
+        });
+
+        // Agregar estilo para animación si no existe
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login / Registro - NaturAll</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .auth-container {
+            max-width: 440px;
+            margin: 60px auto;
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--border);
+        }
+        .auth-container .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .auth-container .logo img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+        .auth-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 24px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 2px solid var(--border);
+        }
+        .auth-tabs button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: var(--bg);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+        .auth-tabs button.active {
+            background: var(--primary);
+            color: white;
+        }
+        .auth-tabs button:hover:not(.active) {
+            background: var(--border);
+        }
+        .auth-form {
+            display: none;
+        }
+        .auth-form.active {
+            display: block;
+        }
+        .auth-form .form-group {
+            margin-bottom: 16px;
+        }
+        .auth-form .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        .auth-form .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 16px;
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+        }
+        .auth-form .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(61, 92, 66, 0.1);
+        }
+        .auth-form .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .auth-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(0.98);
+        }
+        .auth-error {
+            background: #fee;
+            color: #c0392b;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            display: none;
+            border: 1px solid #f5c6cb;
+        }
+        .auth-error.show {
+            display: block;
+        }
+        .auth-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            display: none;
+            border: 1px solid #c3e6cb;
+        }
+        .auth-success.show {
+            display: block;
+        }
+        .password-toggle {
+            position: relative;
+        }
+        .password-toggle input {
+            padding-right: 48px;
+        }
+        .password-toggle .toggle-btn {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        .remember-me label {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        @media (max-width: 480px) {
+            .auth-container {
+                margin: 30px 16px;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="logo">
+            <img src="logo.jpg" alt="NaturAll Chaco" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+            <span style="display:none;font-size:28px;font-weight:700;color:var(--primary);">🌿 NaturAll</span>
+        </div>
+        <h2 style="text-align:center;color:var(--text);margin-bottom:8px;">Bienvenido</h2>
+        <p style="text-align:center;color:var(--text-muted);margin-bottom:20px;">Iniciá sesión o creá tu cuenta</p>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+            <button class="active" data-tab="login"><i class="fas fa-sign-in-alt"></i> Iniciar</button>
+            <button data-tab="register"><i class="fas fa-user-plus"></i> Registrarme</button>
+        </div>
+
+        <!-- Login -->
+        <div class="auth-form active" id="loginForm">
+            <div id="loginError" class="auth-error"><i class="fas fa-exclamation-circle"></i> <span id="loginErrorMsg">Credenciales incorrectas</span></div>
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="loginEmail" placeholder="tu@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-group password-toggle">
+                <label><i class="fas fa-key"></i> Contraseña</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password" />
+                <button type="button" class="toggle-btn" onclick="togglePassword('loginPassword', this)"><i class="fas fa-eye"></i></button>
+            </div>
+            
+            <!-- Recordarme -->
+            <div class="remember-me">
+                <input type="checkbox" id="rememberMe" checked />
+                <label for="rememberMe">Recordarme</label>
+            </div>
+            
+            <button class="auth-btn" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Ingresar</button>
+            <div class="auth-footer">
+                <a href="#" onclick="switchTab('register')">¿No tenés cuenta? Registrate</a>
+            </div>
+        </div>
+
+        <!-- Registro -->
+        <div class="auth-form" id="registerForm">
+            <div id="registerError" class="auth-error"><i class="fas fa-exclamation-circle"></i> <span id="registerErrorMsg">Error al registrar</span></div>
+            <div id="registerSuccess" class="auth-success"><i class="fas fa-check-circle"></i> ¡Registro exitoso! Ya podés iniciar sesión</div>
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Nombre completo</label>
+                <input type="text" id="registerName" placeholder="Juan Pérez" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="registerEmail" placeholder="tu@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-group password-toggle">
+                <label><i class="fas fa-key"></i> Contraseña</label>
+                <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required autocomplete="new-password" />
+                <button type="button" class="toggle-btn" onclick="togglePassword('registerPassword', this)"><i class="fas fa-eye"></i></button>
+            </div>
+            <div class="form-group password-toggle">
+                <label><i class="fas fa-check"></i> Confirmar contraseña</label>
+                <input type="password" id="registerConfirm" placeholder="Repetí tu contraseña" required autocomplete="new-password" />
+                <button type="button" class="toggle-btn" onclick="togglePassword('registerConfirm', this)"><i class="fas fa-eye"></i></button>
+            </div>
+            <button class="auth-btn" onclick="handleRegister()"><i class="fas fa-user-plus"></i> Registrarme</button>
+            <div class="auth-footer">
+                <a href="#" onclick="switchTab('login')">¿Ya tenés cuenta? Iniciá sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        //  NATURALL - LOGIN CON PERSISTENCIA
+        // ============================================
+
+        // ===== ADMIN CREDENTIALS =====
+        const ADMIN_EMAIL = 'naturallchaco@gmail.com';
+        const ADMIN_PASSWORD = 'Ameghino2265';
+
+        // ===== TOGGLE PASSWORD =====
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                input.type = 'password';
+                btn.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+
+        // ===== SWITCH TABS =====
+        function switchTab(tab) {
+            document.querySelectorAll('.auth-tabs button').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.auth-tabs button[data-tab="${tab}"]`).classList.add('active');
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            document.getElementById(tab === 'login' ? 'loginForm' : 'registerForm').classList.add('active');
+            
+            document.getElementById('loginError').classList.remove('show');
+            document.getElementById('registerError').classList.remove('show');
+            document.getElementById('registerSuccess').classList.remove('show');
+        }
+
+        document.querySelectorAll('.auth-tabs button').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // ===== LOGIN =====
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const rememberMe = document.getElementById('rememberMe').checked;
+            const errorEl = document.getElementById('loginError');
+            const errorMsg = document.getElementById('loginErrorMsg');
+
+            if (!email || !password) {
+                errorMsg.textContent = 'Completá todos los campos';
+                errorEl.classList.add('show');
+                return;
+            }
+
+            let user = null;
+
+            // Verificar si es admin
+            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                user = {
+                    email: email,
+                    name: 'Administrador',
+                    isAdmin: true
+                };
+            } else {
+                // Verificar en usuarios registrados
+                const users = JSON.parse(localStorage.getItem('naturall-users') || '[]');
+                const found = users.find(u => u.email === email && u.password === password);
+                if (found) {
+                    user = {
+                        email: found.email,
+                        name: found.name,
+                        isAdmin: false
+                    };
+                }
+            }
+
+            if (user) {
+                // Guardar sesión
+                localStorage.setItem('naturall-user', JSON.stringify(user));
+                
+                // Si "Recordarme" está marcado, guardar también las credenciales
+                if (rememberMe) {
+                    localStorage.setItem('naturall-remembered', JSON.stringify({
+                        email: email,
+                        password: password
+                    }));
+                } else {
+                    localStorage.removeItem('naturall-remembered');
+                }
+                
+                // Redirigir a la tienda
+                window.location.href = 'index.html';
+            } else {
+                errorMsg.textContent = 'Email o contraseña incorrectos';
+                errorEl.classList.add('show');
+            }
+        }
+
+        // ===== REGISTRO =====
+        function handleRegister() {
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value.trim();
+            const confirm = document.getElementById('registerConfirm').value.trim();
+
+            const errorEl = document.getElementById('registerError');
+            const errorMsg = document.getElementById('registerErrorMsg');
+            const successEl = document.getElementById('registerSuccess');
+
+            if (!name || !email || !password || !confirm) {
+                errorMsg.textContent = 'Completá todos los campos';
+                errorEl.classList.add('show');
+                successEl.classList.remove('show');
+                return;
+            }
+
+            if (password.length < 6) {
+                errorMsg.textContent = 'La contraseña debe tener al menos 6 caracteres';
+                errorEl.classList.add('show');
+                successEl.classList.remove('show');
+                return;
+            }
+
+            if (password !== confirm) {
+                errorMsg.textContent = 'Las contraseñas no coinciden';
+                errorEl.classList.add('show');
+                successEl.classList.remove('show');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('naturall-users') || '[]');
+            if (users.find(u => u.email === email)) {
+                errorMsg.textContent = 'Este email ya está registrado';
+                errorEl.classList.add('show');
+                successEl.classList.remove('show');
+                return;
+            }
+
+            users.push({ name, email, password, createdAt: Date.now() });
+            localStorage.setItem('naturall-users', JSON.stringify(users));
+
+            errorEl.classList.remove('show');
+            successEl.classList.add('show');
+            
+            document.getElementById('registerName').value = '';
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('registerConfirm').value = '';
+
+            document.getElementById('loginEmail').value = email;
+            document.getElementById('loginPassword').value = password;
+
+            setTimeout(() => {
+                switchTab('login');
+                successEl.classList.remove('show');
+            }, 2000);
+        }
+
+        // ===== ENTER KEY =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const activeForm = document.querySelector('.auth-form.active');
+                if (activeForm.id === 'loginForm') handleLogin();
+                else if (activeForm.id === 'registerForm') handleRegister();
+            }
+        });
+
+        // ===== REDIRECT SI YA ESTÁ LOGUEADO =====
+        const user = JSON.parse(localStorage.getItem('naturall-user') || 'null');
+        if (user) {
+            window.location.href = 'index.html';
+        }
+
+        // ===== CARGAR CREDENCIALES GUARDADAS =====
+        const remembered = JSON.parse(localStorage.getItem('naturall-remembered') || 'null');
+        if (remembered) {
+            document.getElementById('loginEmail').value = remembered.email || '';
+            document.getElementById('loginPassword').value = remembered.password || '';
+            document.getElementById('rememberMe').checked = true;
+        }
+    </script>
+</body>
+</html>

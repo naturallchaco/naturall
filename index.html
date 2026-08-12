@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    
+    <title>NaturAll Chaco - Mayorista de Alimentos Saludables</title>
+    <meta name="description" content="NaturAll Chaco es tu mayorista de alimentos saludables en Resistencia. Aceites, frutos secos, cereales y almacén natural con precios por peso." />
+    <meta name="theme-color" content="#3D5C42" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="icon" href="icons/favicon.ico" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- ===== OVERLAY DE CARGA ===== -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loader">
+            <div class="loader-spinner"></div>
+            <p>Cargando NaturAll...</p>
+        </div>
+    </div>
+
+    <!-- ===== BOTÓN VOLVER ARRIBA ===== -->
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ===== HEADER ===== -->
+    <header class="top-header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="logo.jpg" alt="NaturAll Chaco" class="logo-img" id="logoImage" 
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+                <span class="logo-text-fallback" style="display:none;">🌿 NaturAll</span>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar productos..." aria-label="Buscar productos" />
+                    <button id="clearSearch" class="clear-search" style="display:none;"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="header-buttons">
+                    <a href="perfil.html" class="header-btn" id="accountBtn" title="Mi Cuenta">
+                        <i class="fas fa-user"></i>
+                        <span id="userNameDisplay">Mi Cuenta</span>
+                    </a>
+                    <a href="carrito.html" class="header-btn cart-btn" id="cartBtn" aria-label="Carrito de compras">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== NAV ROTATIVO "CÓMO COMPRAR" ===== -->
+    <div class="rotating-nav">
+        <div class="rotating-container">
+            <span class="rotating-label">📖 ¿Cómo comprar?</span>
+            <div class="rotating-words" id="rotatingWords">
+                <span class="rotating-word active">Registrate gratis</span>
+                <span class="rotating-word">Elegí tus productos</span>
+                <span class="rotating-word">Revisá el carrito</span>
+                <span class="rotating-word">¡Pedí por WhatsApp!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CARRUSEL DE OFERTAS (EDITABLE POR ADMIN) ===== -->
+    <section class="hero-carousel" aria-label="Ofertas destacadas">
+        <div class="carousel-container" id="heroCarousel">
+            <!-- Los slides se cargan dinámicamente desde localStorage -->
+        </div>
+        <button class="carousel-btn-prev" id="carouselPrev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-btn-next" id="carouselNext" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        
+        <!-- Botón de edición para admin (solo visible para admin) -->
+        <button class="carousel-edit-btn" id="carouselEditBtn" style="display:none;" onclick="openCarouselEditor()">
+            <i class="fas fa-pen"></i> Editar Carrusel
+        </button>
+    </section>
+
+    <!-- ===== MAIN LAYOUT ===== -->
+    <div class="main-layout">
+        
+        <!-- ===== SIDEBAR (ahora está más abajo, junto a productos) ===== -->
+        <aside class="sidebar-nav" id="sidebarNav">
+            <div class="sidebar-header">
+                <h4><i class="fas fa-filter"></i> Categorías</h4>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Cerrar menú">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="sidebar-menu">
+                <button class="category-btn active" data-category="todos">📦 Todos</button>
+                <button class="category-btn" data-category="destacados">⭐ Destacados</button>
+                <button class="category-btn" data-category="combos">🎯 Combos</button>
+                <button class="category-btn" data-category="frutos-secos">🥜 Frutos Secos</button>
+                <button class="category-btn" data-category="frutas-secas">🍇 Frutas Secas</button>
+                <button class="category-btn" data-category="endulzantes">🌱 Semillas</button>
+                <button class="category-btn" data-category="avena">🌾 Cereales</button>
+                <button class="category-btn" data-category="arroces">🍚 Arroces</button>
+                <button class="category-btn" data-category="dulces">🍯 Repostería</button>
+                <button class="category-btn" data-category="aceites">🫒 Aceites</button>
+                <button class="category-btn" data-category="almacen">📦 Almacén</button>
+                <button class="category-btn" data-category="barritas">🍫 Barritas</button>
+                <button class="category-btn" data-category="cereales">🌽 Cereales</button>
+                <button class="category-btn" data-category="inflados">🎈 Inflados</button>
+                <button class="category-btn" data-category="condimentos">🧂 Condimentos</button>
+                <button class="category-btn" data-category="congelados">❄️ Congelados</button>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="admin.html" id="adminNavLink" style="display:none;" class="sidebar-admin">
+                    <i class="fas fa-cog"></i> Panel Admin
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===== BOTÓN ABRIR SIDEBAR ===== -->
+        <button class="sidebar-open-btn" id="sidebarOpenBtn" aria-label="Abrir menú">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- ===== CONTENIDO PRINCIPAL ===== -->
+        <main class="main-content">
+
+            <!-- ===== PRODUCTOS DESTACADOS ===== -->
+            <div class="section-heading">
+                <h2>⭐ Productos Destacados</h2>
+                <a href="#" onclick="filterCategory('destacados')" class="view-all">Ver todos →</a>
+            </div>
+            <div id="featuredGrid" class="product-grid featured-grid"></div>
+
+            <!-- ===== COMBOS ===== -->
+            <div class="section-heading" style="margin-top:30px;">
+                <h2>🎯 Combos Especiales</h2>
+                <a href="#" onclick="filterCategory('combos')" class="view-all">Ver todos →</a>
+            </div>
+            <div id="combosGrid" class="product-grid combos-grid"></div>
+
+            <!-- ===== TODOS LOS PRODUCTOS ===== -->
+            <div class="section-heading" style="margin-top:30px;">
+                <h2>🛒 Todos los Productos</h2>
+                <span>Precios especiales por peso</span>
+            </div>
+            <div id="productGrid" class="product-grid"></div>
+            <div id="noResults" class="no-results" style="display:none;">
+                <i class="fas fa-search"></i>
+                <h3>No se encontraron productos</h3>
+                <p>Probá con otra categoría o búsqueda</p>
+            </div>
+
+            <!-- ===== WIDGETS SOCIALES ===== -->
+            <section class="social-widgets">
+                <h2>🌿 Seguinos en Redes</h2>
+                <div class="social-grid">
+                    <!-- Instagram -->
+                    <div class="social-card instagram">
+                        <div class="social-header">
+                            <i class="fab fa-instagram"></i>
+                            <span>@naturallchaco</span>
+                            <a href="https://www.instagram.com/naturallchaco/" target="_blank" class="social-follow">Seguir</a>
+                        </div>
+                        <div class="instagram-feed" id="instagramFeed">
+                            <div class="feed-loading">Cargando publicaciones...</div>
+                        </div>
+                        <a href="https://www.instagram.com/naturallchaco/" target="_blank" class="social-link">
+                            Ver más en Instagram →
+                        </a>
+                    </div>
+
+                    <!-- TikTok -->
+                    <div class="social-card tiktok">
+                        <div class="social-header">
+                            <i class="fab fa-tiktok"></i>
+                            <span>@naturallchaco</span>
+                            <button class="social-follow">Seguir</button>
+                        </div>
+                        <div class="social-posts">
+                            <div class="post-placeholder">
+                                <i class="fas fa-video"></i>
+                                <p>🎬 Receta saludable</p>
+                                <small>Hace 3 días</small>
+                            </div>
+                            <div class="post-placeholder">
+                                <i class="fas fa-video"></i>
+                                <p>🎬 Tips de almacenamiento</p>
+                                <small>Hace 1 semana</small>
+                            </div>
+                        </div>
+                        <a href="#" class="social-link">Ver más en TikTok →</a>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="social-card whatsapp">
+                        <div class="social-header">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </div>
+                        <div class="social-posts">
+                            <div class="post-placeholder whatsapp-msg">
+                                <i class="fas fa-comment-dots"></i>
+                                <p>📱 ¡Hola! Consultá por nuestros productos</p>
+                                <small>Respuesta rápida</small>
+                            </div>
+                            <div class="post-placeholder whatsapp-msg">
+                                <i class="fas fa-comment-dots"></i>
+                                <p>📱 Hacé tu pedido por WhatsApp</p>
+                                <small>Lun-Vie 9:00-18:00</small>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5493625144643" target="_blank" class="social-link whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Escribinos →
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TESTIMONIOS ===== -->
+            <section class="testimonials">
+                <h2>💬 Lo que dicen nuestros clientes</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <p>"Excelente atención y productos de primera calidad. Siempre compro mis frutos secos acá."</p>
+                        <div class="testimonial-author">
+                            <span class="avatar">M</span>
+                            <div>
+                                <strong>María López</strong>
+                                <small>Cliente frecuente</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <p>"Los precios mayoristas son imbatibles. Recomiendo la avena y las almendras."</p>
+                        <div class="testimonial-author">
+                            <span class="avatar">J</span>
+                            <div>
+                                <strong>Juan Pérez</strong>
+                                <small>Emprendedor</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <p>"Muy buena calidad y atención personalizada. Siempre tienen lo que busco."</p>
+                        <div class="testimonial-author">
+                            <span class="avatar">C</span>
+                            <div>
+                                <strong>Carolina Gómez</strong>
+                                <small>Cliente desde 2023</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <p>"La mejor dietética de Resistencia. Productos naturales y precios justos."</p>
+                        <div class="testimonial-author">
+                            <span class="avatar">R</span>
+                            <div>
+                                <strong>Roberto Díaz</strong>
+                                <small>Nutricionista</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CONTACTO ===== -->
+            <section id="contacto" class="contact-section">
+                <div class="contact-content">
+                    <h2>📞 Contacto</h2>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <i class="fas fa-whatsapp"></i>
+                            <span>+54 9 362 514-4643</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>naturallchaco@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Liniers 382, Resistencia, Chaco</span>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3537.234567890123!2d-58.987654321!3d-27.456789012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDI3JzI0LjQiUyA1OMKwNTknMTIuMyJX!5e0!3m2!1ses!2sar!4v1700000000000" 
+                            width="100%" 
+                            height="180" 
+                            style="border:0;display:block;border-radius:var(--radius);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Ubicación de NaturAll Chaco">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== FOOTER ===== -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h4>🌿 NaturAll Chaco</h4>
+                        <p>Mayorista de alimentos saludables en Resistencia. Productos naturales al mejor precio por peso.</p>
+                        <div class="footer-social">
+                            <a href="https://www.instagram.com/naturallchaco/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://wa.me/5493625144643" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Enlaces Rápidos</h4>
+                        <ul>
+                            <li><a href="#" onclick="scrollToSection('productos')">Productos</a></li>
+                            <li><a href="#" onclick="scrollToSection('como-comprar')">Cómo Comprar</a></li>
+                            <li><a href="faq.html">Preguntas Frecuentes</a></li>
+                            <li><a href="#" onclick="scrollToSection('contacto')">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Información</h4>
+                        <ul>
+                            <li><a href="#" onclick="showToast('📄 Políticas de privacidad próximamente', 'info')">Políticas de Privacidad</a></li>
+                            <li><a href="#" onclick="showToast('📄 Términos y condiciones próximamente', 'info')">Términos y Condiciones</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Horario</h4>
+                        <ul>
+                            <li><i class="fas fa-clock"></i> Lun-Sab: 08:30 - 12:30 por la mañana</li>
+                            <li><i class="fas fa-clock"></i> Lun-Sab: 17:30 - 20:30 por la tarde</li>
+                            <li><i class="fas fa-clock"></i> Domingo: Cerrado</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 NaturAll Chaco - Todos los derechos reservados</p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- ===== MODAL DE PRODUCTO ===== -->
+    <div id="productModal" class="modal">
+        <div class="modal-content product-modal-content">
+            <span class="close-btn" id="closeProductModal">&times;</span>
+            <div id="productDetail"></div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL EDITOR CARRUSEL (solo admin) ===== -->
+    <div id="carouselEditorModal" class="modal">
+        <div class="modal-content" style="max-width:700px;padding:28px;">
+            <span class="close-btn" onclick="closeCarouselEditor()">&times;</span>
+            <h2 style="margin-bottom:16px;"><i class="fas fa-images"></i> Editar Carrusel</h2>
+            <div id="carouselEditorContent"></div>
+            <button class="btn-primary" onclick="saveCarouselSlides()" style="width:100%;margin-top:16px;">
+                <i class="fas fa-save"></i> Guardar Cambios
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== WHATSAPP FLOTANTE ===== -->
+    <a href="https://wa.me/5493625144643" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== TOAST NOTIFICATIONS ===== -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+    </script>
+</body>
+</html>
